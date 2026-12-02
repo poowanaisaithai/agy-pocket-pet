@@ -63,11 +63,11 @@ export function computeRigPose(speciesId, mood, tick, anim = {}) {
 
   // Head defaults
   const head = {
-    x: lookX * 0.75,
+    x: lookX * 0.25,
     y: breath * 1.05 + walkBob + hoverY,
     rot: (Number(anim.headTilt) || 0) + (isThink ? -0.12 : 0) + (isHappy ? Math.sin(t * 0.24) * 0.07 : 0),
-    parallaxX: lookX * 1.35,
-    parallaxY: lookY * 1.05,
+    parallaxX: clamp(lookX * 0.42, -1.0, 1.0),
+    parallaxY: clamp(lookY * 0.35, -0.85, 0.85),
   };
 
   // Ears / Horns / Antenna defaults
@@ -1108,12 +1108,6 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
         ctx.moveTo(54, 22.5); ctx.lineTo(53, 27.5);
         ctx.stroke();
 
-        // Cream lower cheek-muzzle
-        ctx.fillStyle = vc.belly;
-        ctx.beginPath();
-        ctx.ellipse(48, 51, 16, 9, 0, 0, Math.PI * 2);
-        ctx.fill();
-
         // Whiskers
         ctx.strokeStyle = outline;
         ctx.lineWidth = 1.15;
@@ -1123,17 +1117,6 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
         ctx.moveTo(74, 44); ctx.lineTo(83, 42);
         ctx.moveTo(74, 48); ctx.lineTo(83, 49);
         ctx.stroke();
-      } else if (speciesId === 'dog' || speciesId === 'fox') {
-        ctx.fillStyle = vc.belly;
-        ctx.beginPath();
-        ctx.ellipse(48, 50.5, 19.5, 10.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        if (speciesId === 'dog') {
-          ctx.beginPath();
-          ctx.ellipse(36, 33, 3.2, 2.1, -0.2, 0, Math.PI * 2);
-          ctx.ellipse(60, 33, 3.2, 2.1, 0.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
       }
     }
   } else {
@@ -1150,6 +1133,25 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
   const eyeY = speciesId === 'slime' ? 56 : speciesId === 'robot' ? 38.5 : 41.5;
   const isRobot = speciesId === 'robot';
   const robotEyeCol = mood === 'happy' || mood === 'celebrating' || mood === 'dance' ? '#FACC15' : mood === 'startled' ? '#FB7185' : '#38BDF8';
+
+  // Cream muzzle & Shiba eyebrows move with the face layer so nose/mouth stay centered
+  if (speciesId === 'cat') {
+    ctx.fillStyle = vc.belly;
+    ctx.beginPath();
+    ctx.ellipse(48, 51, 15.5, 8.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (speciesId === 'dog' || speciesId === 'fox') {
+    ctx.fillStyle = vc.belly;
+    ctx.beginPath();
+    ctx.ellipse(48, 50.5, 19.0, 10.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (speciesId === 'dog') {
+      ctx.beginPath();
+      ctx.ellipse(36, 33, 3.2, 2.1, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(60, 33, 3.2, 2.1, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
   const baseEyeMode = pose.eyes.blinkVal >= 1 && pose.eyes.mode === 'normal' ? 'sleep' : pose.eyes.mode;
   const leftMode = baseEyeMode === 'wink' ? 'happy' : baseEyeMode;
@@ -1177,10 +1179,13 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
 
     drawCuteMouth(ctx, 48, eyeY + 7.2, pose.mouth.mode, pose.mouth.openAmt, outline, speciesId);
   }
+  if (hatId === 'sunglasses' && helpers.drawVectorHat) {
+    helpers.drawVectorHat(ctx, 'sunglasses', eyeY, 0, tick, outline);
+  }
   ctx.restore(); // end face parallax
 
   // --- 7. HEAD-MOUNTED HATS (follow head tilt & bounce naturally) ---
-  if (helpers.drawVectorHat) {
+  if (hatId !== 'sunglasses' && helpers.drawVectorHat) {
     helpers.drawVectorHat(ctx, hatId, eyeY, speciesId === 'slime' ? 12 : -1, tick, outline);
   }
 
