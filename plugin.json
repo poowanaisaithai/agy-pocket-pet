@@ -1,0 +1,12 @@
+{
+  "name": "pocket-pet",
+  "displayName": "Pocket Pet",
+  "version": "1.0.0",
+  "description": "Interactive virtual pet companion for Antigravity with switchable Pixel Art / Vector 2D styles, 6 species, real-time agent reactions, XP shop, Pomodoro eye-break timer, and Windows floating desktop pet mode.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "เปิดหน้าต่าง Pocket Pet",
+    "ลูบหัวและให้อาหารน้องสัตว์เลี้ยง",
+    "เปิดโหมดสัตว์เลี้ยงลอยบนหน้าจอและเริ่ม Pomodoro 25 นาที"
+  ]
+}

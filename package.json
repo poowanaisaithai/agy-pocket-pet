@@ -1,0 +1,19 @@
+{
+  "name": "pocket-pet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hybrid Pocket Pet plugin for Antigravity: interactive MCP App, agent lifecycle hooks, and Windows floating desktop pet.",
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "test": "node --test test/smoke.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

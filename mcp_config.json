@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pet": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/index.mjs",
+        "--data-dir=${PLUGIN_DATA}"
+      ],
+      "env": {
+        "POCKET_PET_DATA_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}
