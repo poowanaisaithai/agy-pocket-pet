@@ -1,7 +1,9 @@
 param(
   [string]$RawDir = "",
   [string]$OutDir = "",
-  [int]$TargetSize = 192
+  [int]$TargetSize = 192,
+  [string]$SingleSrc = "",
+  [string]$SingleDst = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -204,7 +206,14 @@ public static class ChibiSpriteProcessor {
 
 Add-Type -TypeDefinition $csharp -ReferencedAssemblies System.Drawing
 
-foreach ($sp in @("cat", "dog", "fox", "dragon", "slime", "robot")) {
+if ($SingleSrc -and $SingleDst) {
+  [ChibiSpriteProcessor]::ProcessFile($SingleSrc, $SingleDst, $TargetSize)
+  $kb = [Math]::Round((Get-Item $SingleDst).Length / 1024.0, 1)
+  Write-Output "Processed $SingleDst -> $kb KiB"
+  exit 0
+}
+
+foreach ($sp in @("cat", "black_cat", "dog", "fox", "dragon", "slime", "robot")) {
   $found = Get-ChildItem -Path $RawDir -Filter "$sp.*" -File | Select-Object -First 1
   if (-not $found) {
     throw "Missing raw sprite for $sp in $RawDir"

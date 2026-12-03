@@ -106,7 +106,7 @@ registerAppTool(
   {
     title: 'Pocket Pet',
     description:
-      'Open the Pocket Pet interactive companion UI (side panel, full-page view, or inline) with live stats, Live Chibi / Chibi HD / Pixel art styles, 6 articulated species, special poses, shop, Pomodoro eye-break timer, and Windows floating desktop pet launcher.',
+      'Open the Pocket Pet interactive companion UI (side panel, full-page view, or inline) with live stats, Live Chibi / Chibi HD / Pixel art styles, 7 articulated species, special poses, shop, Pomodoro eye-break timer, and Windows floating desktop pet launcher.',
     inputSchema: {
       tab: z.enum(['play', 'shop', 'pomodoro', 'settings']).optional().describe('Optional preferred view section'),
     },
@@ -134,11 +134,11 @@ registerAppTool(
   {
     title: 'Interact with Pocket Pet',
     description:
-      'Interact with the user Pocket Pet from chat: pat, feed, throw ball, nap/wake, perform special poses (wave, dance, sit, stretch, spin), switch species (cat, dog, fox, dragon, slime, robot), switch artStyle (vector Live Chibi / chibi / pixel), control Pomodoro eye-break timer, or start/stop the Windows floating desktop pet overlay.',
+      'Interact with the user Pocket Pet from chat: pat, feed, throw ball, nap/wake, perform special poses (wave, dance, sit, stretch, spin), switch species (cat, black_cat, dog, fox, dragon, slime, robot), switch artStyle (vector Live Chibi / chibi / pixel), control Pomodoro eye-break timer, or start/stop the Windows floating desktop pet overlay.',
     inputSchema: {
       action: z.enum(['status', 'pat', 'feed', 'ball', 'nap', 'wake', 'toggle_sleep', 'wave', 'dance', 'sit', 'stretch', 'spin']).optional(),
-      species: z.enum(['cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
-      companionSpecies: z.enum(['none', 'cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
+      species: z.enum(['cat', 'black_cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
+      companionSpecies: z.enum(['none', 'cat', 'black_cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
       artStyle: z.enum(['chibi', 'pixel', 'vector']).optional(),
       scene: z.enum(['desk', 'sakura', 'neon', 'starry', 'beach', 'castle']).optional(),
       name: z.string().max(24).optional(),
@@ -255,8 +255,8 @@ registerAppTool(
     description: 'Update name, species, companion, artStyle, language, sound, hook reactivity, or floating options.',
     inputSchema: {
       name: z.string().max(24).optional(),
-      species: z.enum(['cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
-      companionSpecies: z.enum(['none', 'cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
+      species: z.enum(['cat', 'black_cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
+      companionSpecies: z.enum(['none', 'cat', 'black_cat', 'dog', 'fox', 'dragon', 'slime', 'robot']).optional(),
       artStyle: z.enum(['chibi', 'pixel', 'vector']).optional(),
       scene: z.string().optional(),
       language: z.enum(['th', 'en']).optional(),

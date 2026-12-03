@@ -62,6 +62,7 @@ namespace PocketPet {
       IrisTopColorBrush = FreezeBrush(ParseHex("#111827"));
 
       RegisterPalette("cat", "#FF9F43", "#E07022", "#FFF5E8", "#FF7EB6", "#1E293B", "#FF8FA3", "#261C2C");
+      RegisterPalette("black_cat", "#33354D", "#1E1F33", "#464866", "#FF8FAB", "#F59E0B", "#FF8FA3", "#0F101A");
       RegisterPalette("dog", "#E89B48", "#C97A2B", "#FFF6E5", "#EF4444", "#1E293B", "#FF8FA3", "#2B1E16");
       RegisterPalette("fox", "#FF6B35", "#D9481A", "#FFF8F0", "#2B1920", "#1E293B", "#FF9EAA", "#2B1920");
       RegisterPalette("dragon", "#2EC4B6", "#159A8E", "#FFD166", "#FF6B6B", "#111827", "#FF8FA3", "#1A2238");
@@ -447,7 +448,7 @@ namespace PocketPet {
       p.BlinkVal = (isSleep || blink) ? 1.0 : 0.0;
       p.PupilX = lx * 0.95;
       p.PupilY = ly * 0.85;
-      p.MouthMode = (speciesId == "cat" || speciesId == "fox") ? "cat3" : "smile";
+      p.MouthMode = (speciesId == "cat" || speciesId == "black_cat" || speciesId == "fox") ? "cat3" : "smile";
       p.BlushAlpha = (isHappy || isCelebrate || isWave || isDance) ? 0.82 : 0.56;
       p.BlushScale = (isHappy || isCelebrate) ? 1.12 : 1.0;
       p.SpinScaleX = 1.0;
@@ -674,8 +675,8 @@ namespace PocketPet {
       string leftMode = baseEyeMode == "wink" ? "happy" : baseEyeMode;
       string rightMode = baseEyeMode == "wink" ? "normal" : baseEyeMode;
 
-      DrawAnimeEye(dc, 36.0, eyeY, activeEyeBrush, vc.Outline, leftMode, pose.PupilX, pose.PupilY, isRobot);
-      DrawAnimeEye(dc, 60.0, eyeY, activeEyeBrush, vc.Outline, rightMode, pose.PupilX, pose.PupilY, isRobot);
+      DrawAnimeEye(dc, 36.0, eyeY, activeEyeBrush, vc.Outline, leftMode, pose.PupilX, pose.PupilY, isRobot, spId);
+      DrawAnimeEye(dc, 60.0, eyeY, activeEyeBrush, vc.Outline, rightMode, pose.PupilX, pose.PupilY, isRobot, spId);
 
       if (!isRobot) {
         dc.PushOpacity(pose.BlushAlpha);
@@ -768,7 +769,7 @@ namespace PocketPet {
         wR.Freeze();
         dc.DrawGeometry(wgR, outPen, wR);
         dc.Pop();
-      } else if (spId == "cat") {
+      } else if (spId == "cat" || spId == "black_cat") {
         PushAnchorTransform(dc, 65.0, 73.0, (pose.TailRot1 - 0.35) * r2d, 1.0, 1.0, 0.0, 0.0);
         dc.DrawRoundedRectangle(FreezeBrush(vc.Primary), outPen, new Rect(-2, -4, 17, 8), 4, 4);
         PushAnchorTransform(dc, 13.0, 0.0, (pose.TailRot2 - 0.55) * r2d, 1.0, 1.0, 0.0, 0.0);
@@ -880,7 +881,7 @@ namespace PocketPet {
         }
       }
 
-      if (spId == "cat" || spId == "dog") {
+      if (spId == "cat" || spId == "black_cat" || spId == "dog") {
         Pen colPen = MakePen(vc.Outline, 1.7);
         dc.DrawRoundedRectangle(spId == "cat" ? CatCollarBrush : DogCollarBrush, colPen, new Rect(31, 55.5, 34, 5.5), 2.8, 2.8);
         PushAnchorTransform(dc, 48.0, 60.0, pose.CollarBellRot * r2d, 1.0, 1.0, 0.0, 0.0);
@@ -981,7 +982,7 @@ namespace PocketPet {
         eg.Freeze();
         dc.DrawGeometry(eFill, outPen, eg);
 
-        Brush inFill = spId == "fox" ? bellyBrush : (spId == "cat" ? FreezeBrush(ParseHex("#FFB3C6")) : bellyBrush);
+        Brush inFill = spId == "fox" ? bellyBrush : ((spId == "cat" || spId == "black_cat") ? FreezeBrush(ParseHex("#FFB3C6")) : bellyBrush);
         StreamGeometry ig = new StreamGeometry();
         using (StreamGeometryContext g = ig.Open()) {
           g.BeginFigure(new Point(-4, 2), true, true);
@@ -1018,13 +1019,15 @@ namespace PocketPet {
       dc.DrawEllipse(RimHighlightBrush, null, new Point(42, 24.5), 11, 3.2);
       dc.Pop();
 
-      if (spId == "cat") {
-        Pen stripePen = MakePen(vc.Secondary, 2.2);
-        dc.DrawLine(stripePen, new Point(48, 21.5), new Point(48, 27.5));
-        dc.DrawLine(stripePen, new Point(42, 22.5), new Point(43, 27.5));
-        dc.DrawLine(stripePen, new Point(54, 22.5), new Point(53, 27.5));
+      if (spId == "cat" || spId == "black_cat") {
+        if (spId == "cat") {
+          Pen stripePen = MakePen(vc.Secondary, 2.2);
+          dc.DrawLine(stripePen, new Point(48, 21.5), new Point(48, 27.5));
+          dc.DrawLine(stripePen, new Point(42, 22.5), new Point(43, 27.5));
+          dc.DrawLine(stripePen, new Point(54, 22.5), new Point(53, 27.5));
+        }
 
-        Pen wPen = MakePen(vc.Outline, 1.15);
+        Pen wPen = MakePen(spId == "black_cat" ? ParseHex("#CBD5E1") : vc.Outline, 1.15);
         dc.DrawLine(wPen, new Point(22, 44), new Point(13, 42));
         dc.DrawLine(wPen, new Point(22, 48), new Point(13, 49));
         dc.DrawLine(wPen, new Point(74, 44), new Point(83, 42));
@@ -1032,9 +1035,10 @@ namespace PocketPet {
       }
     }
 
-    private static void DrawAnimeEye(DrawingContext dc, double ex, double ey, Brush eyeBrush, Color outline, string mode, double pupilX, double pupilY, bool isRobot) {
+    private static void DrawAnimeEye(DrawingContext dc, double ex, double ey, Brush eyeBrush, Color outline, string mode, double pupilX, double pupilY, bool isRobot, string spId) {
+      Color exprCol = isRobot ? (mode == "sleep" ? ParseHex("#38BDF8") : ParseHex("#FACC15")) : (spId == "black_cat" ? ParseHex("#F1F5F9") : outline);
       if (mode == "sleep") {
-        Pen p = MakePen(isRobot ? ParseHex("#38BDF8") : outline, 2.4);
+        Pen p = MakePen(exprCol, 2.4);
         StreamGeometry sg = new StreamGeometry();
         using (StreamGeometryContext g = sg.Open()) {
           g.BeginFigure(new Point(ex - 5, ey + 1.5), false, false);
@@ -1046,7 +1050,7 @@ namespace PocketPet {
       }
 
       if (mode == "happy") {
-        Pen p = MakePen(isRobot ? ParseHex("#FACC15") : outline, 2.5);
+        Pen p = MakePen(exprCol, 2.5);
         StreamGeometry sg = new StreamGeometry();
         using (StreamGeometryContext g = sg.Open()) {
           g.BeginFigure(new Point(ex - 5.2, ey + 2.5), false, false);
@@ -1058,7 +1062,7 @@ namespace PocketPet {
       }
 
       if (mode == "laugh" || mode == "squint") {
-        Pen p = MakePen(isRobot ? ParseHex("#FACC15") : outline, 2.3);
+        Pen p = MakePen(exprCol, 2.3);
         StreamGeometry sg = new StreamGeometry();
         using (StreamGeometryContext g = sg.Open()) {
           if (ex < 48.0) {
@@ -1109,8 +1113,15 @@ namespace PocketPet {
       // Glossy multi-layer anime chibi eye + triple highlights + curved upper lash
       double px = ex + pupilX * 0.55;
       double py = ey + pupilY * 0.55;
-      dc.DrawEllipse(MakeGrad(px, py - 5, px, py + 5.5, ParseHex("#1E1B4B"), ParseHex("#6D4C41")), null, new Point(px, py), 5.2, 5.9);
-      dc.DrawEllipse(FreezeBrush(Color.FromArgb(97, 255, 196, 140)), null, new Point(px, py + 2.8), 3.4, 2.0);
+      bool isGoldEye = (spId == "black_cat");
+      LinearGradientBrush irisB = isGoldEye
+        ? MakeGrad(px, py - 5, px, py + 5.5, ParseHex("#B45309"), ParseHex("#FDE047"))
+        : MakeGrad(px, py - 5, px, py + 5.5, ParseHex("#1E1B4B"), ParseHex("#6D4C41"));
+      SolidColorBrush irisGlowB = isGoldEye
+        ? FreezeBrush(Color.FromArgb(132, 254, 240, 138))
+        : FreezeBrush(Color.FromArgb(97, 255, 196, 140));
+      dc.DrawEllipse(irisB, null, new Point(px, py), 5.2, 5.9);
+      dc.DrawEllipse(irisGlowB, null, new Point(px, py + 2.8), 3.4, 2.0);
       dc.DrawEllipse(IrisTopColorBrush, null, new Point(px, py - 0.8), 2.9, 3.2);
       dc.DrawEllipse(WhiteBrush, null, new Point(px - 1.8, py - 2.2), 2.0, 2.0);
       dc.DrawEllipse(WhiteBrush, null, new Point(px + 1.8, py + 1.8), 1.05, 1.05);
@@ -1127,7 +1138,7 @@ namespace PocketPet {
     }
 
     private static void DrawCuteMouth(DrawingContext dc, double mx, double my, string mode, double openAmt, Color outline, string spId) {
-      Pen pen = MakePen(outline, 1.75);
+      Pen pen = MakePen(spId == "black_cat" ? ParseHex("#F1F5F9") : outline, 1.75);
       if (mode == "sleep") {
         dc.DrawEllipse(null, pen, new Point(mx, my + 1.0), 1.8, 1.8);
       } else if (mode == "o") {

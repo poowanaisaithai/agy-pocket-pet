@@ -1,5 +1,6 @@
 const FALLBACK_COLORS = {
   cat: { primary: '#FF9F43', secondary: '#E07022', belly: '#FFF5E8', accent: '#FF7EB6', eye: '#1E293B', cheek: '#FF8FA3', outline: '#261C2C' },
+  black_cat: { primary: '#33354D', secondary: '#1E1F33', belly: '#464866', accent: '#FF8FAB', eye: '#F59E0B', cheek: '#FF8FA3', outline: '#0F101A' },
   dog: { primary: '#E89B48', secondary: '#C97A2B', belly: '#FFF6E5', accent: '#EF4444', eye: '#1E293B', cheek: '#FF8FA3', outline: '#2B1E16' },
   fox: { primary: '#FF6B35', secondary: '#D9481A', belly: '#FFF8F0', accent: '#2B1920', eye: '#1E293B', cheek: '#FF9EAA', outline: '#2B1920' },
   dragon: { primary: '#2EC4B6', secondary: '#159A8E', belly: '#FFD166', accent: '#FF6B6B', eye: '#111827', cheek: '#FF8FA3', outline: '#1A2238' },
@@ -159,7 +160,7 @@ export function computeRigPose(speciesId, mood, tick, anim = {}) {
     pupilY: lookY * 0.85,
   };
   const mouth = {
-    mode: speciesId === 'cat' || speciesId === 'fox' ? 'cat3' : 'smile',
+    mode: speciesId === 'cat' || speciesId === 'black_cat' || speciesId === 'fox' ? 'cat3' : 'smile',
     openAmt: 0,
   };
   const blush = {
@@ -323,10 +324,11 @@ export function computeRigPose(speciesId, mood, tick, anim = {}) {
   };
 }
 
-function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outline) {
+function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outline, speciesId) {
+  const exprColor = isRobot ? (mode === 'sleep' ? '#38BDF8' : '#FACC15') : (speciesId === 'black_cat' ? '#F1F5F9' : outline);
   ctx.save();
   if (mode === 'sleep') {
-    ctx.strokeStyle = isRobot ? '#38BDF8' : outline;
+    ctx.strokeStyle = exprColor;
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(ex - 5, ey + 1.5);
@@ -337,7 +339,7 @@ function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outl
   }
 
   if (mode === 'happy') {
-    ctx.strokeStyle = isRobot ? '#FACC15' : outline;
+    ctx.strokeStyle = exprColor;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(ex - 5.2, ey + 2.5);
@@ -348,7 +350,7 @@ function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outl
   }
 
   if (mode === 'laugh' || mode === 'squint') {
-    ctx.strokeStyle = isRobot ? '#FACC15' : outline;
+    ctx.strokeStyle = exprColor;
     ctx.lineWidth = 2.3;
     const isLeft = ex < 48;
     ctx.beginPath();
@@ -420,14 +422,17 @@ function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outl
   // Glossy Anime Chibi Eye (multi-layer iris + upper lash + triple specular highlights)
   const px = ex + pupilX * 0.55;
   const py = ey + pupilY * 0.55;
-  const irisGrad = makeLinearGrad(ctx, px, py - 5, px, py + 5.5, '#1E1B4B', '#6D4C41');
+  const isGoldEye = speciesId === 'black_cat';
+  const irisGrad = isGoldEye
+    ? makeLinearGrad(ctx, px, py - 5, px, py + 5.5, '#B45309', '#FDE047')
+    : makeLinearGrad(ctx, px, py - 5, px, py + 5.5, '#1E1B4B', '#6D4C41');
   ctx.fillStyle = irisGrad;
   ctx.beginPath();
   ctx.ellipse(px, py, 5.2, 5.9, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Warm lower iris glow
-  ctx.fillStyle = 'rgba(255, 196, 140, 0.38)';
+  ctx.fillStyle = isGoldEye ? 'rgba(254, 240, 138, 0.52)' : 'rgba(255, 196, 140, 0.38)';
   ctx.beginPath();
   ctx.ellipse(px, py + 2.8, 3.4, 2.0, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -463,7 +468,7 @@ function drawAnimeEye(ctx, ex, ey, eyeColor, mode, pupilX, pupilY, isRobot, outl
 
 function drawCuteMouth(ctx, mouthX, mouthY, mode, openAmt, outline, speciesId) {
   ctx.save();
-  ctx.strokeStyle = outline;
+  ctx.strokeStyle = speciesId === 'black_cat' ? '#F1F5F9' : outline;
   ctx.lineWidth = 1.75;
 
   if (mode === 'sleep') {
@@ -674,8 +679,8 @@ function drawBackTailAndWings(ctx, speciesId, pose, vc, outline, tick, mood) {
     return;
   }
 
-  if (speciesId === 'cat') {
-    // 2-segment plush striped cat tail with cream tip
+  if (speciesId === 'cat' || speciesId === 'black_cat') {
+    // 2-segment plush cat tail
     ctx.save();
     ctx.translate(65, 73);
     ctx.rotate(pose.tail.rot1 - 0.35);
@@ -836,7 +841,7 @@ function drawEars(ctx, speciesId, pose, vc, outline, tick) {
       ctx.stroke();
 
       // Inner pink/cream ear
-      ctx.fillStyle = speciesId === 'fox' ? vc.belly : speciesId === 'cat' ? '#FFB3C6' : vc.belly;
+      ctx.fillStyle = speciesId === 'fox' ? vc.belly : (speciesId === 'cat' || speciesId === 'black_cat') ? '#FFB3C6' : vc.belly;
       ctx.beginPath();
       ctx.moveTo(-4, 2);
       ctx.quadraticCurveTo(-6, earH + 7, 1, earH + 8);
@@ -989,8 +994,8 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
       }
     }
 
-    // Collar & Swinging Golden Bell for Cat & Dog
-    if (speciesId === 'cat' || speciesId === 'dog') {
+    // Collar & Swinging Golden Bell for Cat, Black Cat & Dog
+    if (speciesId === 'cat' || speciesId === 'black_cat' || speciesId === 'dog') {
       ctx.fillStyle = speciesId === 'cat' ? '#2563EB' : '#EF4444';
       ctx.strokeStyle = outline;
       ctx.lineWidth = 1.7;
@@ -1099,17 +1104,19 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
       ctx.fill();
 
       // Species markings
-      if (speciesId === 'cat') {
-        ctx.strokeStyle = vc.secondary;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(48, 21.5); ctx.lineTo(48, 27.5);
-        ctx.moveTo(42, 22.5); ctx.lineTo(43, 27.5);
-        ctx.moveTo(54, 22.5); ctx.lineTo(53, 27.5);
-        ctx.stroke();
+      if (speciesId === 'cat' || speciesId === 'black_cat') {
+        if (speciesId === 'cat') {
+          ctx.strokeStyle = vc.secondary;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(48, 21.5); ctx.lineTo(48, 27.5);
+          ctx.moveTo(42, 22.5); ctx.lineTo(43, 27.5);
+          ctx.moveTo(54, 22.5); ctx.lineTo(53, 27.5);
+          ctx.stroke();
+        }
 
         // Whiskers
-        ctx.strokeStyle = outline;
+        ctx.strokeStyle = speciesId === 'black_cat' ? '#CBD5E1' : outline;
         ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.moveTo(22, 44); ctx.lineTo(13, 42);
@@ -1157,8 +1164,8 @@ export function drawRiggedChibiPet(ctx, speciesId, mood, hatId, cx, groundY, siz
   const leftMode = baseEyeMode === 'wink' ? 'happy' : baseEyeMode;
   const rightMode = baseEyeMode === 'wink' ? 'normal' : baseEyeMode;
 
-  drawAnimeEye(ctx, 36, eyeY, isRobot ? robotEyeCol : vc.eye, leftMode, pose.eyes.pupilX, pose.eyes.pupilY, isRobot, outline);
-  drawAnimeEye(ctx, 60, eyeY, isRobot ? robotEyeCol : vc.eye, rightMode, pose.eyes.pupilX, pose.eyes.pupilY, isRobot, outline);
+  drawAnimeEye(ctx, 36, eyeY, isRobot ? robotEyeCol : vc.eye, leftMode, pose.eyes.pupilX, pose.eyes.pupilY, isRobot, outline, speciesId);
+  drawAnimeEye(ctx, 60, eyeY, isRobot ? robotEyeCol : vc.eye, rightMode, pose.eyes.pupilX, pose.eyes.pupilY, isRobot, outline, speciesId);
 
   if (!isRobot) {
     // Soft glowing anime blush cheeks

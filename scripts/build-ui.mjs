@@ -12,7 +12,7 @@ const outDir = join(rootDir, 'dist');
 const outHtml = join(outDir, 'pet-app.html');
 const generatedChibiPath = join(rootDir, 'ui', 'chibi-assets.generated.js');
 
-const SPECIES_IDS = ['cat', 'dog', 'fox', 'dragon', 'slime', 'robot'];
+const SPECIES_IDS = ['cat', 'black_cat', 'dog', 'fox', 'dragon', 'slime', 'robot'];
 const chibiMap = {};
 for (const id of SPECIES_IDS) {
   const pngPath = join(rootDir, 'assets', 'chibi', `${id}.png`);

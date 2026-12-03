@@ -2,17 +2,17 @@
   <img src="assets/logo.svg" width="72" height="72" alt="Pocket Pet Logo" />
   <h1>Pocket Pet</h1>
   <p><strong>Interactive companion pet plugin for Antigravity</strong></p>
-  <p>Articulated 2D Live Chibi rig across 6 species, 5 special poses, body-part hit-zones, real-time agent lifecycle reactions, XP &amp; gear shop, Pomodoro eye-break timer, and a Windows floating desktop pet overlay.</p>
+  <p>Articulated 2D Live Chibi rig across 7 species, 5 special poses, body-part hit-zones, real-time agent lifecycle reactions, XP &amp; gear shop, Pomodoro eye-break timer, and a Windows floating desktop pet overlay.</p>
 </div>
 
 ---
 
-## Meet the 6 Pets
+## Meet the 7 Pets
 
-| <img src="assets/chibi/cat.png" width="88" alt="Ginger Cat" /> | <img src="assets/chibi/dog.png" width="88" alt="Shiba Inu" /> | <img src="assets/chibi/fox.png" width="88" alt="Arctic Fox" /> | <img src="assets/chibi/dragon.png" width="88" alt="Tiny Dragon" /> | <img src="assets/chibi/slime.png" width="88" alt="Jelly Slime" /> | <img src="assets/chibi/robot.png" width="88" alt="Bot Buddy" /> |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **🐱 Ginger Cat** | **🐶 Shiba Inu** | **🦊 Arctic Fox** | **🐉 Tiny Dragon** | **🫧 Jelly Slime** | **🤖 Bot Buddy** |
-| *Grilled Fish* | *Crunchy Bone* | *Forest Berries* | *Flame Berry* | *Honey Drop* | *Energy Cell* |
+| <img src="assets/chibi/cat.png" width="82" alt="Ginger Cat" /> | <img src="assets/chibi/black_cat.png" width="82" alt="Black Cat" /> | <img src="assets/chibi/dog.png" width="82" alt="Shiba Inu" /> | <img src="assets/chibi/fox.png" width="82" alt="Arctic Fox" /> | <img src="assets/chibi/dragon.png" width="82" alt="Tiny Dragon" /> | <img src="assets/chibi/slime.png" width="82" alt="Jelly Slime" /> | <img src="assets/chibi/robot.png" width="82" alt="Bot Buddy" /> |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **🐱 Ginger Cat** | **🐈‍⬛ Black Cat** | **🐶 Shiba Inu** | **🦊 Arctic Fox** | **🐉 Tiny Dragon** | **🫧 Jelly Slime** | **🤖 Bot Buddy** |
+| *Grilled Fish* | *Grilled Salmon* | *Crunchy Bone* | *Forest Berries* | *Flame Berry* | *Honey Drop* | *Energy Cell* |
 
 ---
 
